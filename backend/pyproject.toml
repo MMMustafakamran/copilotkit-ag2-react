@@ -1,0 +1,18 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "AG2 agents for the CopilotKit AG2 React docs pages (one module per doc page)."
+requires-python = ">=3.10,<3.15"
+dependencies = [
+    # quickstart "Connect your own AG2 agent": pip install "ag2[ag-ui,openai]>=1.1.2"
+    # generative-ui/a2ui: pip install "ag2[a2ui,ag-ui,openai]>=1.1.2" uvicorn
+    "ag2[a2ui,ag-ui,openai]>=1.1.2",
+    # CHANGED: fastapi is imported by every snippet's server file; the install lines don't list it
+    "fastapi>=0.142.2",
+    "uvicorn>=0.54.0",
+    # ADDED: src/agents/agent.py (Tool Call Rendering) imports dotenv; no install line lists it
+    "python-dotenv>=1.0.0",
+]
+
+[tool.uv]
+package = false
