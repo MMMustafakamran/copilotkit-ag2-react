@@ -8,7 +8,7 @@ export const PAGES_A = [
     id: 'prebuilt-chat', name: 'Prebuilt Components - Chat', videoName: 'PrebuiltChat',
     docPath: 'prebuilt-components/chat', route: 'agentic-chat',
     ideFile: 'frontend/app/agentic-chat/page.tsx', startLine: 1, endLine: 24,
-    extraTabs: [{ filePath: 'backend/group_a.py', startLine: 1, endLine: 20 }],
+    extraTabs: [{ filePath: 'backend/stand_in.py', startLine: 1, endLine: 15 }],
     prompt: 'Tell me a joke about developers.',
   },
   {
