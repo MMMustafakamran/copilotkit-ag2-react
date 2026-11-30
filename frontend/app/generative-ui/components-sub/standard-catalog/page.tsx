@@ -1,6 +1,6 @@
 "use client";
 // Doc: generative-ui/components/standard-catalog "Drop components" (appUI with standardUI.omit), verbatim.
-// HARNESS: provider + chat (the quickstart agent, `default`).
+// HARNESS: provider + chat (agent `default`, the stand-in agent).
 import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { createGenerativeUI, standardUI } from "@copilotkit/react-core/v2/generative-ui";

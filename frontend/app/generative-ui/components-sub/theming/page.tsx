@@ -1,6 +1,6 @@
 "use client";
 // Doc: generative-ui/components/theming - the `theme` option (first block) with the "Colors for each
-// mode" dark block merged in. HARNESS: chat (quickstart agent, `default`).
+// mode" dark block merged in. HARNESS: chat (agent `default`, the stand-in agent).
 import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
 import { standardUI } from "@copilotkit/react-core/v2/generative-ui";

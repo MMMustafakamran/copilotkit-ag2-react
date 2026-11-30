@@ -6,13 +6,13 @@ from harness_serve import serve
 
 app = FastAPI()
 
-# ADDED: these pages show only frontend code and give no AG2 agent; stand-in: the quickstart's own
-# agent (run_ag_ui.py, "Connect your own AG2 agent"), one path per agent name the page uses.
+# ADDED: these pages show only frontend code and give no AG2 agent; stand-in: stand_in.py, one path
+# per agent name the page uses. "default" is the agent every page without an agent prop talks to.
 for _name in [
-    "agentic_chat", "prebuilt-sidebar", "prebuilt-popup", "chat-customization-css", "chat-slots",
+    "default", "agentic_chat", "prebuilt-sidebar", "prebuilt-popup", "chat-customization-css", "chat-slots",
     "headless-simple", "headless-complete", "multimodal-demo", "voice", "voice/", "threads", "programmatic_control",
 ]:
-    serve(app, "group_a", f"/{_name}", "run_ag_ui", "stream")
+    serve(app, "group_a", f"/{_name}", "stand_in", "stream")
 
 # Frontend Tools page: its own src/agents/chart_agent.py.
 serve(app, "group_a", "/frontend_tools", "src.agents.chart_agent", "chart_stream")

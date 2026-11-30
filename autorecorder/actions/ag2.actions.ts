@@ -351,6 +351,10 @@ type Step =
   | { waitGone: string; timeoutMs?: number }
   | { press: string; holdMs?: number }
   | { attach: string; holdMs?: number }
+  // The page's own UI must show `sel` (Playwright selector) within timeoutMs, or the take fails with `why`.
+  | { waitSel: string; why: string; timeoutMs?: number }
+  // Click the first visible element matching `clickSel` (Playwright selector).
+  | { clickSel: string; holdMs?: number }
   | { holdMs: number };
 
 const BASE = process.env.FRONTEND_URL || 'http://localhost:3170';
@@ -363,6 +367,20 @@ function scripted(steps: Step[]): PageActionHandler {
         mark('demo', s.goto);
         await page.goto(BASE + s.goto, { waitUntil: 'load' }).catch(() => {});
         await sleep(s.holdMs ?? 4000);
+      } else if ('waitSel' in s) {
+        const loc = page.locator(s.waitSel).first();
+        const ok = await waitForUiOrRunEnd(page, loc, { timeoutMs: s.timeoutMs ?? 120000 })
+          .then((r) => !!r.ui).catch(() => false);
+        const shown = ok || (await loc.isVisible().catch(() => false));
+        void checkpoint('ui', s.why, async () => (shown ? s.waitSel : null));
+        if (!shown) { ctx.fail(`${s.why}: never appeared (${s.waitSel}).`); return; }
+        await glideTo(page, loc, 2000);
+      } else if ('clickSel' in s) {
+        const el = page.locator(s.clickSel).first();
+        await el.waitFor({ state: 'visible', timeout: 60000 });
+        mark('click', s.clickSel);
+        await glideClick(page, el);
+        await sleep(s.holdMs ?? 1500);
       } else if ('click' in s) {
         const el = page.getByText(s.click, { exact: false }).first();
         // optional: a control that only shows sometimes (the dev inspector's hide button); absent = skip, not a 60 s stall.
@@ -419,6 +437,33 @@ function scripted(steps: Step[]): PageActionHandler {
   };
 }
 export const SCRIPTED: Record<string, PageActionHandler> = {
+  // Shared State: the agent must write `notes` into shared state; the Notes card lists them.
+  'shared-state': scripted([
+    { prompt: 'Remember that I love hiking. Also, what is my name?' },
+    { waitSel: '[data-testid="note-item"]', why: 'The agent never wrote a note into shared state (Notes card stays empty)', timeoutMs: 60000 },
+    { holdMs: 3000 },
+  ]),
+  // HITL (useHumanInTheLoop): the time picker renders in the chat, a slot is picked, the agent continues.
+  'human-in-the-loop': scripted([
+    { prompt: 'Please book an intro call with the sales team to discuss pricing.' },
+    { waitSel: '[data-testid="time-picker-slot"]', why: 'The book_call time picker never rendered in the chat', timeoutMs: 120000 },
+    { clickSel: '[data-testid="time-picker-slot"]', holdMs: 2000 },
+    { waitSel: '[data-testid="time-picker-picked"]', why: 'Picking a slot did not complete the tool call', timeoutMs: 60000 },
+    { holdMs: 8000 },
+  ]),
+  // HITL interrupts: the approval card (useInterrupt render) shows, Approve resumes the run.
+  'human-in-the-loop-interrupt': scripted([
+    { prompt: 'Save Lisbon to my favorites' },
+    { waitSel: 'button:has-text("Approve")', why: 'The useInterrupt approval card never rendered', timeoutMs: 120000 },
+    { clickSel: 'button:has-text("Approve")', holdMs: 2000 },
+    { holdMs: 12000 },
+  ]),
+  // Sub-agents (agent.py + SubagentPanel): the panel lists each delegated sub-agent run.
+  subagents: scripted([
+    { prompt: 'Research how long CopilotKit has supported threads, then write one short paragraph about it.' },
+    { waitSel: 'li:has-text("researcher")', why: 'SubagentPanel never listed a sub-agent run', timeoutMs: 180000 },
+    { holdMs: 10000 },
+  ]),
   // The doc's attach path (+ button, pick a file), not the showcase's "Try with sample image"
   // button (that click attaches nothing).
   multimodal: scripted([

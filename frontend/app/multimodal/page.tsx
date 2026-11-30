@@ -1,7 +1,7 @@
 "use client"; // HARNESS: Next route needs a client component
 // Doc: https://docs.copilotkit.ai/ag2/multimodal-attachments ("Quick start"), verbatim
 // inside the HARNESS page wrapper. The page assumes "a working CopilotChat" and never registers
-// "my-agent"; the harness registers it (frontend/harness/agents-a.ts, quickstart agent).
+// "my-agent"; the harness registers it (frontend/harness/agents-a.ts, stand-in agent).
 import { CopilotChat } from "@copilotkit/react-core/v2";
 
 export default function Page() {

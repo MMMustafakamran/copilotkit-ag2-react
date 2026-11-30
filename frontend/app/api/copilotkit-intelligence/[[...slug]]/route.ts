@@ -1,6 +1,6 @@
 // HARNESS: the Threads Drawer page needs a runtime connected to CopilotKit Intelligence (the page
 // says so but its snippet only points at "/api/copilotkit"). This harness's main /api/copilotkit route
-// has no `intelligence`, so the drawer page points here: the quickstart agent plus the
+// has no `intelligence`, so the drawer page points here: the stand-in agent plus the
 // `intelligence` / `identifyUser` options exactly as headless-threads shows them.
 import {
   CopilotKitIntelligence,

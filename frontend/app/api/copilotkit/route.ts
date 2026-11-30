@@ -14,10 +14,12 @@ import { harnessAgents as gc } from "../../../harness/agents-c";
 
 const runtime = new CopilotRuntime({
   agents: {
-    // CHANGED: the page names no agent id; `default` is the id CopilotKit uses when a page sets none.
-    default: new HttpAgent({
+    // CHANGED: the page names no agent id; registered as "quickstart" (the quickstart route asks for it).
+    quickstart: new HttpAgent({
       url: process.env.AGENT_URL ?? "http://localhost:8000/chat", // CHANGED: AGENT_URL=http://localhost:8171/chat in .env.local (never 8000)
     }),
+    // ADDED: "default" (the id every page without an agent prop uses): the stand-in agent on 8172.
+    default: new HttpAgent({ url: "http://localhost:8172/default" }),
     ...ga, ...gb, ...gc, // CHANGED
   },
 });

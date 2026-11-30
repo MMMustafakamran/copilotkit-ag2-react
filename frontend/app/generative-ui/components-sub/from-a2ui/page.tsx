@@ -1,7 +1,7 @@
 "use client";
 // Doc: generative-ui/components/from-a2ui "After" catalog (appUI acme/flights@1) and "After" provider, verbatim.
 // HARNESS: the Airport and Arrow React components (the page keeps "your renderers" but never shows them),
-// the zod import, and a chat (the quickstart agent, `default`).
+// the zod import, and a chat (agent `default`, the stand-in agent).
 import { z } from "zod";
 import { CopilotKitProvider, CopilotChat } from "@copilotkit/react-core/v2";
 import "@copilotkit/react-core/v2/styles.css";
